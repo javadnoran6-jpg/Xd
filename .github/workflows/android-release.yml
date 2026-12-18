@@ -49,6 +49,15 @@ jobs:
       - name: Run Unit & Config Tests
         run: ./gradlew :app:testDebugUnitTest --tests "com.example.WarpProvisionerTest" --tests "com.example.KillSwitchStateTest" --tests "com.example.PariaVpnConfigAndSpeedTest"
 
+      - name: Create Debug Keystore (not committed to repo)
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore \
+              -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug
 
