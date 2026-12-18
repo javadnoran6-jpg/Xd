@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paria VPN 2.0</string>
+    <string name="vpn_notification_channel_name">وضعیت تونل Paria VPN</string>
+    <string name="vpn_notification_channel_desc">نمایش وضعیت اتصال واقعی VPN و هشدار Kill Switch</string>
+    <string name="status_disconnected">قطع شده</string>
+    <string name="status_connecting">در حال برقراری تونل…</string>
+    <string name="status_connected">متصل و ایمن</string>
+    <string name="status_reconnecting">اتصال مجدد خودکار…</string>
+    <string name="status_kill_switch_locked">قفل امنیتی Kill Switch فعال است</string>
+    <string name="error_no_server_config">کانفیگ معتبر برای این سرور ثبت نشده است. لطفاً فایل یا متن کانفیگ WireGuard مجاز را وارد کنید.</string>
+    <string name="error_vpn_permission_denied">مجوز ایجاد تونل VPN توسط کاربر رد شد.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Paria VPN 2.0",
+  "description": "High-speed WireGuard VPN client with real-time latency optimization, Kill Switch protection, auto-reconnect, and built-in Speed Test.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
