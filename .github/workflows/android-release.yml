@@ -15,6 +15,9 @@ jobs:
   build-and-release:
     runs-on: ubuntu-latest
 
+    env:
+      HAS_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 != '' }}
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -39,7 +42,7 @@ jobs:
           fi
 
       - name: Decode Release Keystore (if configured)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > my-upload-key.jks
 
@@ -50,7 +53,7 @@ jobs:
         run: ./gradlew :app:assembleDebug
 
       - name: Build Release APK (Signed with Repository Keystore Secret)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        if: env.HAS_KEYSTORE == 'true'
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -58,7 +61,7 @@ jobs:
         run: ./gradlew :app:assembleRelease
 
       - name: Build Release APK (Signed with CI Keystore Fallback)
-        if: ${{ secrets.KEYSTORE_BASE64 == '' }}
+        if: env.HAS_KEYSTORE != 'true'
         run: |
           keytool -genkeypair -v \
             -keystore ci-release-key.jks \
